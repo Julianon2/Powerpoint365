@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad Final – Presentación Clínica | SENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ppt: #c0392b;
+  --ppt-claro: #e74c3c;
+  --sena-verde: #39a900;
+  --sena-naranja: #ff6b00;
+  --farma: #8b5cf6;
+  --enfer: #0891b2;
+  --texto: #1a1a2e;
+  --texto-dim: #4a5568;
+  --texto-dimmer: #718096;
+  --bg: #f8fafc;
+  --borde: #e2e8f0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; color:var(--texto); background:var(--bg); line-height:1.6; overflow-x:hidden; }
+
+/* TOPBAR */
+.topbar { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--borde); padding:12px 20px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(0,0,0,0.05); flex-wrap:wrap; gap:10px; }
+.topbar-left { display:flex; align-items:center; gap:12px; }
+.sena-logo { background:var(--sena-verde); color:#fff; font-weight:900; font-size:15px; padding:6px 13px; border-radius:8px; letter-spacing:1px; }
+.topbar-brand { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; }
+.topbar-sub { font-size:11px; color:var(--texto-dimmer); margin-top:1px; }
+.topbar-nav { display:flex; gap:14px; flex-wrap:wrap; }
+.topbar-nav a { text-decoration:none; font-size:12px; font-weight:600; color:var(--texto-dimmer); transition:color .2s; white-space:nowrap; }
+.topbar-nav a:hover { color:var(--ppt); }
+
+/* HERO */
+.hero { background:linear-gradient(135deg,#0a0a1a 0%,#1a0a2e 50%,#2a0d3e 100%); padding:60px 20px; text-align:center; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; width:500px; height:500px; background:#8b5cf6; border-radius:50%; top:-250px; left:-150px; opacity:0.15; filter:blur(90px); }
+.hero::after { content:''; position:absolute; width:400px; height:400px; background:#0891b2; border-radius:50%; bottom:-200px; right:-100px; opacity:0.12; filter:blur(80px); }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(139,92,246,0.18); border:1px solid rgba(139,92,246,0.3); color:#c4b5fd; padding:7px 20px; border-radius:30px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:20px; position:relative; z-index:1; }
+.hero h1 { font-family:'Syne',sans-serif; font-size:clamp(28px,6vw,54px); font-weight:800; color:#fff; line-height:1.15; margin-bottom:14px; position:relative; z-index:1; }
+.hero h1 em { font-style:normal; background:linear-gradient(135deg,#c4b5fd,#67e8f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-desc { font-size:clamp(14px,2vw,17px); color:rgba(255,255,255,0.7); max-width:620px; margin:0 auto 32px; position:relative; z-index:1; }
+.hero-instituto { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); padding:12px 24px; border-radius:16px; margin-bottom:28px; position:relative; z-index:1; }
+.hero-instituto-icon { font-size:28px; }
+.hero-instituto-text { text-align:left; }
+.hero-instituto-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:800; color:#fff; }
+.hero-instituto-city { font-size:11px; color:rgba(255,255,255,0.6); }
+
+.stats { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; position:relative; z-index:1; }
+.stat { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px 22px; text-align:center; backdrop-filter:blur(8px); }
+.stat-num { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:#fff; display:block; }
+.stat-label { font-size:11px; color:rgba(255,255,255,0.6); }
+
+/* SECCIONES */
+.section { max-width:1040px; margin:0 auto; padding:56px 20px; }
+.section-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.2); color:var(--ppt); padding:6px 16px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+.section h2 { font-family:'Syne',sans-serif; font-size:clamp(22px,4vw,36px); font-weight:800; color:var(--texto); margin-bottom:12px; }
+.section h2 span { color:var(--ppt); }
+.section-intro { font-size:clamp(14px,1.8vw,16px); color:var(--texto-dim); max-width:700px; margin-bottom:32px; line-height:1.7; }
+.bg-alt { background:#fff; }
+.sep { height:2px; background:linear-gradient(90deg,transparent,var(--borde),transparent); }
+
+/* CRONÓMETRO */
+.cronometro-wrap { background:linear-gradient(135deg,#1a0a2e,#2a1a4e); border-radius:24px; padding:32px; text-align:center; margin-bottom:32px; position:relative; overflow:hidden; }
+.cronometro-wrap::before { content:''; position:absolute; width:300px; height:300px; background:#8b5cf6; border-radius:50%; top:-150px; right:-100px; opacity:0.15; filter:blur(60px); }
+.crono-label { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:rgba(255,255,255,0.6); letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; }
+.crono-display { font-family:'Syne',sans-serif; font-size:clamp(56px,10vw,96px); font-weight:800; color:#fff; letter-spacing:4px; margin-bottom:16px; line-height:1; }
+.crono-display.warning { color:#f59e0b; }
+.crono-display.danger { color:#ef4444; animation:parpadeo 1s infinite; }
+@keyframes parpadeo { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.crono-fase { font-size:14px; color:rgba(255,255,255,0.7); margin-bottom:24px; }
+.crono-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.crono-btn { padding:12px 28px; border-radius:12px; border:none; font-family:'Syne',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+.btn-start { background:#8b5cf6; color:#fff; }
+.btn-start:hover { background:#7c3aed; transform:translateY(-2px); }
+.btn-pause { background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2); }
+.btn-pause:hover { background:rgba(255,255,255,0.2); }
+.btn-reset { background:rgba(192,57,43,0.3); color:#f5a9a0; border:1px solid rgba(192,57,43,0.3); }
+.btn-reset:hover { background:rgba(192,57,43,0.5); }
+.btn-expose { background:#27ae60; color:#fff; }
+.btn-expose:hover { background:#1e8449; transform:translateY(-2px); }
+.crono-progress { height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin-top:20px; overflow:hidden; }
+.crono-bar { height:100%; background:linear-gradient(90deg,#8b5cf6,#67e8f9); border-radius:3px; transition:width 1s linear; }
+
+/* ESTRUCTURA */
+.estructura-grid { display:grid; gap:16px; }
+.diap-card {
+  background:#fff; border:2px solid var(--borde); border-radius:18px;
+  display:grid; grid-template-columns:60px 1fr; overflow:hidden;
+  transition:all .2s;
+}
+.diap-card:hover { border-color:var(--ppt); box-shadow:0 6px 20px rgba(192,57,43,0.08); }
+.diap-num {
+  background:var(--card-color); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:24px; font-weight:800;
+  min-height:80px;
+}
+.diap-body { padding:18px 20px; }
+.diap-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:800; color:var(--texto); margin-bottom:4px; }
+.diap-desc { font-size:13px; color:var(--texto-dim); line-height:1.5; margin-bottom:8px; }
+.diap-tips { display:flex; gap:6px; flex-wrap:wrap; }
+.diap-tip { background:rgba(192,57,43,0.07); border:1px solid rgba(192,57,43,0.15); color:var(--ppt); padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+
+/* PROGRAMAS */
+.programas-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:24px; }
+.programa-card { border-radius:20px; overflow:hidden; border:2px solid var(--borde); }
+.programa-header { padding:20px 24px; color:#fff; }
+.programa-header .p-icon { font-size:32px; margin-bottom:8px; display:block; }
+.programa-header h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; margin-bottom:4px; }
+.programa-header p { font-size:13px; opacity:0.8; }
+.programa-body { background:#fff; padding:20px 24px; }
+.programa-body h4 { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--texto-dimmer); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
+.tema-item { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--borde); }
+.tema-item:last-child { border-bottom:none; }
+.tema-num { background:var(--t-color); color:#fff; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:2px; }
+.tema-name { font-size:13px; font-weight:600; color:var(--texto); margin-bottom:2px; }
+.tema-desc { font-size:12px; color:var(--texto-dimmer); }
+
+/* RÚBRICA */
+.rubrica-table { width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; border:2px solid var(--borde); }
+.rubrica-table th { background:var(--ppt); color:#fff; padding:14px 16px; text-align:left; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; }
+.rubrica-table td { padding:12px 16px; border-bottom:1px solid var(--borde); font-size:13px; color:var(--texto-dim); vertical-align:top; }
+.rubrica-table tr:last-child td { border-bottom:none; }
+.rubrica-table tr:hover td { background:#fef2f2; }
+.rubrica-table td:first-child { color:var(--texto); font-weight:600; }
+.pts-badge { display:inline-block; background:var(--ppt); color:#fff; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.pts-total { background:linear-gradient(90deg,var(--ppt),#e74c3c); color:#fff; font-family:'Syne',sans-serif; font-size:14px; font-weight:800; }
+
+/* REGLAS */
+.reglas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+.regla-card { background:#fff; border:2px solid var(--borde); border-radius:16px; padding:20px; display:flex; gap:14px; align-items:flex-start; transition:border-color .2s; }
+.regla-card:hover { border-color:var(--ppt); }
+.regla-icon { font-size:28px; flex-shrink:0; }
+.regla-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:800; color:var(--texto); margin-bottom:4px; }
+.regla-desc { font-size:12px; color:var(--texto-dim); line-height:1.5; }
+
+/* CONSEJO */
+.tip-box { background:linear-gradient(135deg,rgba(192,57,43,0.06),rgba(192,57,43,0.01)); border:2px solid rgba(192,57,43,0.15); border-radius:16px; padding:20px 24px; display:flex; gap:14px; align-items:flex-start; }
+.tip-box h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--ppt); margin-bottom:5px; }
+.tip-box p { font-size:13px; color:var(--texto-dim); line-height:1.6; }
+
+/* FOOTER */
+footer { background:var(--texto); text-align:center; padding:24px; font-size:12px; color:rgba(255,255,255,0.55); line-height:1.8; margin-top:48px; }
+footer span { color:#fff; font-weight:700; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease,transform .5s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+
+@media(max-width:640px){
+  .topbar { flex-direction:column; align-items:flex-start; }
+  .stats { gap:10px; }
+  .diap-card { grid-template-columns:50px 1fr; }
+  .rubrica-table th, .rubrica-table td { padding:10px 12px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="sena-logo">SENA</div>
+    <div>
+      <div class="topbar-brand">Actividad Final · PowerPoint 365</div>
+      <div class="topbar-sub">CADP del Huila · Ficha 3424663 · 27 feb 2025</div>
+    </div>
+  </div>
+  <div class="topbar-nav">
+    <a href="#cronometro">⏱️ Cronómetro</a>
+    <a href="#estructura">📋 Estructura</a>
+    <a href="#temas">🏥 Temas</a>
+    <a href="#rubrica">📊 Rúbrica</a>
+    <a href="#reglas">📌 Reglas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏥 Actividad Final Grupal · Sesión PowerPoint</div>
+  <h1>Presentación<br><em>Clínica Profesional</em></h1>
+  <div class="hero-instituto">
+    <span class="hero-instituto-icon">🏫</span>
+    <div class="hero-instituto-text">
+      <div class="hero-instituto-name">Instituto Técnico María Auxiliadora</div>
+      <div class="hero-instituto-city">Garzón, Huila · Auxiliar Farmacéutico & Auxiliar de Enfermería</div>
+    </div>
+  </div>
+  <p class="hero-desc">En grupos de 2 a 3 personas, crearán una presentación profesional sobre un tema clínico de su programa de formación usando todo lo aprendido hoy en PowerPoint 365.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-num">60</span><span class="stat-label">Min para crear</span></div>
+    <div class="stat"><span class="stat-num">15</span><span class="stat-label">Min para exponer</span></div>
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Diapositivas mínimo</span></div>
+    <div class="stat"><span class="stat-num">2–3</span><span class="stat-label">Personas por grupo</span></div>
+  </div>
+</div>
+
+<!-- CRONÓMETRO -->
+<div class="section" id="cronometro">
+  <div class="section-tag">⏱️ Control de tiempo</div>
+  <h2>Cronómetro de <span>actividad</span></h2>
+  <p class="section-intro reveal">El instructor controla el tiempo desde aquí. Fase 1: 60 minutos para crear la presentación. Fase 2: 15 minutos por grupo para exponer.</p>
+
+  <div class="cronometro-wrap reveal">
+    <div class="crono-label" id="cronoLabel">FASE 1 · CREACIÓN DE LA PRESENTACIÓN</div>
+    <div class="crono-display" id="cronoDisplay">60:00</div>
+    <div class="crono-fase" id="cronoFase">Presiona ▶ Iniciar para comenzar el cronómetro</div>
+    <div class="crono-btns">
+      <button class="crono-btn btn-start" id="btnStart" onclick="startCrono()">▶ Iniciar</button>
+      <button class="crono-btn btn-pause" id="btnPause" onclick="pauseCrono()" style="display:none">⏸ Pausar</button>
+      <button class="crono-btn btn-reset" onclick="resetCrono()">↺ Reiniciar</button>
+      <button class="crono-btn btn-expose" onclick="setExpose()">🎤 Pasar a Exposición (15 min)</button>
+    </div>
+    <div class="crono-progress">
+      <div class="crono-bar" id="cronoBar" style="width:100%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ESTRUCTURA -->
+<div class="section bg-alt" id="estructura">
+  <div class="section-tag">📋 Estructura obligatoria</div>
+  <h2>Las <span>8 diapositivas</span> de tu presentación</h2>
+  <p class="section-intro reveal">Cada grupo debe seguir esta estructura. No es solo un requisito — es la estructura que usan los profesionales de la salud en presentaciones reales.</p>
+
+  <div class="estructura-grid">
+    <div class="diap-card reveal" style="--card-color:#c0392b;">
+      <div class="diap-num">1</div>
+      <div class="diap-body">
+        <div class="diap-title">🎯 Portada</div>
+        <div class="diap-desc">Título del tema clínico, nombre del programa (Farmacéutico o Enfermería), nombres de los integrantes del grupo, institución y fecha.</div>
+        <div class="diap-tips"><span class="diap-tip">Diseño atractivo</span><span class="diap-tip">Imagen relacionada</span><span class="diap-tip">Colores coherentes</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#8b5cf6;">
+      <div class="diap-num">2</div>
+      <div class="diap-body">
+        <div class="diap-title">📋 Tabla de contenido / Introducción</div>
+        <div class="diap-desc">Un resumen de los temas que se van a tratar o una introducción breve al problema de salud o procedimiento elegido. ¿Por qué es importante este tema?</div>
+        <div class="diap-tips"><span class="diap-tip">Máx. 5 puntos</span><span class="diap-tip">SmartArt sugerido</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#0891b2;">
+      <div class="diap-num">3</div>
+      <div class="diap-body">
+        <div class="diap-title">📖 Definición y Conceptos clave</div>
+        <div class="diap-desc">¿Qué es el tema elegido? Definición clara y los 3–4 conceptos o términos médicos/farmacéuticos más importantes que se deben conocer.</div>
+        <div class="diap-tips"><span class="diap-tip">Definición precisa</span><span class="diap-tip">Términos técnicos</span><span class="diap-tip">Icono por concepto</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#e67e22;">
+      <div class="diap-num">4</div>
+      <div class="diap-body">
+        <div class="diap-title">🔬 Causas / Indicaciones</div>
+        <div class="diap-desc">Auxiliar de Enfermería: causas de la enfermedad o condición. Auxiliar Farmacéutico: indicaciones del medicamento o protocolo. Usa viñetas o SmartArt.</div>
+        <div class="diap-tips"><span class="diap-tip">Lista organizada</span><span class="diap-tip">Máx. 6 puntos</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#27ae60;">
+      <div class="diap-num">5</div>
+      <div class="diap-body">
+        <div class="diap-title">⚠️ Síntomas / Efectos / Riesgos</div>
+        <div class="diap-desc">Signos y síntomas de la enfermedad (Enfermería) o efectos secundarios y contraindicaciones (Farmacia). Usa íconos o imágenes para hacer visual el contenido.</div>
+        <div class="diap-tips"><span class="diap-tip">Visual con íconos</span><span class="diap-tip">Colores de alerta</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#c0392b;">
+      <div class="diap-num">6</div>
+      <div class="diap-body">
+        <div class="diap-title">💊 Tratamiento / Protocolo</div>
+        <div class="diap-desc">¿Cómo se trata? Pasos del protocolo de atención (Enfermería) o esquema de dosificación y administración (Farmacia). Si puedes, usa un diagrama de flujo o SmartArt de proceso.</div>
+        <div class="diap-tips"><span class="diap-tip">Diagrama de pasos</span><span class="diap-tip">Orden cronológico</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#8b5cf6;">
+      <div class="diap-num">7</div>
+      <div class="diap-body">
+        <div class="diap-title">🌍 Datos estadísticos / Contexto en Colombia</div>
+        <div class="diap-desc">Al menos 2 datos estadísticos reales: prevalencia en Colombia o en el Huila, cifras de la OMS, o estadísticas del INVIMA. Úsalos en un gráfico o dato visual destacado.</div>
+        <div class="diap-tips"><span class="diap-tip">Datos reales</span><span class="diap-tip">Fuente citada</span><span class="diap-tip">Gráfico si es posible</span></div>
+      </div>
+    </div>
+    <div class="diap-card reveal" style="--card-color:#0891b2;">
+      <div class="diap-num">8</div>
+      <div class="diap-body">
+        <div class="diap-title">✅ Conclusiones y Referencias</div>
+        <div class="diap-desc">3 conclusiones principales de lo aprendido y al menos 2 referencias (pueden ser páginas web como MinSalud, OMS, INVIMA). Termina con un mensaje o reflexión del grupo.</div>
+        <div class="diap-tips"><span class="diap-tip">3 conclusiones</span><span class="diap-tip">2+ referencias</span><span class="diap-tip">Reflexión final</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- TEMAS -->
+<div class="section" id="temas">
+  <div class="section-tag">🏥 Temas clínicos sugeridos</div>
+  <h2>Elige tu <span>tema</span> según tu programa</h2>
+  <p class="section-intro reveal">Cada grupo elige <strong>un solo tema</strong> de los listados a continuación según su programa de formación. Si el grupo tiene integrantes de ambos programas, eligen el programa donde haya más personas.</p>
+
+  <div class="programas-grid">
+    <!-- FARMACIA -->
+    <div class="programa-card reveal">
+      <div class="programa-header" style="background:linear-gradient(135deg,#5b21b6,#8b5cf6);">
+        <span class="p-icon">💊</span>
+        <h3>Auxiliar en Servicios Farmacéuticos</h3>
+        <p>Instituto Técnico María Auxiliadora · Garzón</p>
+      </div>
+      <div class="programa-body">
+        <h4>Temas disponibles</h4>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">1</div>
+          <div>
+            <div class="tema-name">Antibióticos de amplio espectro</div>
+            <div class="tema-desc">Clasificación, mecanismo de acción, indicaciones, dosis y resistencia bacteriana</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">2</div>
+          <div>
+            <div class="tema-name">Cadena de frío de medicamentos</div>
+            <div class="tema-desc">Protocolo de almacenamiento, temperatura ideal, medicamentos termolábiles y errores frecuentes</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">3</div>
+          <div>
+            <div class="tema-name">Medicamentos LASA</div>
+            <div class="tema-desc">Medicamentos de nombre parecido (Look Alike, Sound Alike), errores de dispensación y prevención</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">4</div>
+          <div>
+            <div class="tema-name">Antihipertensivos más usados en Colombia</div>
+            <div class="tema-desc">Grupos farmacológicos, indicaciones, contraindicaciones y manejo del paciente hipertenso</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">5</div>
+          <div>
+            <div class="tema-name">Dispensación de medicamentos controlados</div>
+            <div class="tema-desc">Normativa colombiana (Ley 30), fórmulas médicas, registros y responsabilidades del auxiliar</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#8b5cf6;">6</div>
+          <div>
+            <div class="tema-name">Insulinas: tipos y manejo</div>
+            <div class="tema-desc">Tipos de insulina, almacenamiento, técnica de aplicación y educación al paciente diabético</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENFERMERÍA -->
+    <div class="programa-card reveal reveal-delay-1">
+      <div class="programa-header" style="background:linear-gradient(135deg,#0c4a6e,#0891b2);">
+        <span class="p-icon">🩺</span>
+        <h3>Auxiliar de Enfermería</h3>
+        <p>Instituto Técnico María Auxiliadora · Garzón</p>
+      </div>
+      <div class="programa-body">
+        <h4>Temas disponibles</h4>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">1</div>
+          <div>
+            <div class="tema-name">Úlceras por presión (UPP)</div>
+            <div class="tema-desc">Clasificación por grados, factores de riesgo, prevención, cuidados y registros de enfermería</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">2</div>
+          <div>
+            <div class="tema-name">Control de signos vitales</div>
+            <div class="tema-desc">Temperatura, pulso, respiración y tensión arterial: técnica correcta, valores normales y alteraciones</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">3</div>
+          <div>
+            <div class="tema-name">Cuidados del paciente postquirúrgico</div>
+            <div class="tema-desc">Monitoreo, analgesia, herida quirúrgica, complicaciones frecuentes y alta segura</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">4</div>
+          <div>
+            <div class="tema-name">Diabetes Mellitus tipo 2</div>
+            <div class="tema-desc">Fisiopatología, diagnóstico, cuidados de enfermería, pie diabético y educación al paciente</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">5</div>
+          <div>
+            <div class="tema-name">Vendaje y curación de heridas</div>
+            <div class="tema-desc">Tipos de heridas, clasificación, técnica de curación, materiales y criterios de derivación</div>
+          </div>
+        </div>
+        <div class="tema-item">
+          <div class="tema-num" style="--t-color:#0891b2;">6</div>
+          <div>
+            <div class="tema-name">Accidente Cerebrovascular (ACV)</div>
+            <div class="tema-desc">Tipos, signos de alarma FAST, actuación del auxiliar, rehabilitación y prevención</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box reveal" style="margin-top:24px;">
+    <span style="font-size:28px; flex-shrink:0;">💡</span>
+    <div>
+      <h4>¿Cómo elegir el tema?</h4>
+      <p>Si dos grupos quieren el mismo tema, el instructor sortea quién lo tiene. Cada tema <strong>solo puede usarse una vez</strong> en el salón. Sean los primeros en reclamar el suyo. Si son un grupo mixto (farmacia + enfermería), eligen por <strong>mayoría de programa</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- RÚBRICA -->
+<div class="section bg-alt" id="rubrica">
+  <div class="section-tag">📊 Criterios de evaluación</div>
+  <h2>¿Cómo se <span>evalúa</span>?</h2>
+  <p class="section-intro reveal">La presentación se evalúa sobre <strong>50 puntos</strong> distribuidos en los siguientes criterios. El instructor llena esta rúbrica durante la exposición de cada grupo.</p>
+
+  <div class="reveal" style="overflow-x:auto;">
+    <table class="rubrica-table">
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>Descripción</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>📋 Estructura completa</td>
+          <td>La presentación tiene las 8 diapositivas requeridas en el orden correcto</td>
+          <td><span class="pts-badge">10 pts</span></td>
+        </tr>
+        <tr>
+          <td>🎨 Diseño visual</td>
+          <td>Coherencia de colores, tipografía legible, uso de imágenes/íconos, transiciones aplicadas</td>
+          <td><span class="pts-badge">10 pts</span></td>
+        </tr>
+        <tr>
+          <td>📝 Contenido clínico</td>
+          <td>Información correcta, pertinente y bien redactada sobre el tema de salud elegido</td>
+          <td><span class="pts-badge">10 pts</span></td>
+        </tr>
+        <tr>
+          <td>🎤 Exposición oral</td>
+          <td>Claridad, seguridad al hablar, dominio del tema, participación de todos los integrantes</td>
+          <td><span class="pts-badge">10 pts</span></td>
+        </tr>
+        <tr>
+          <td>⌨️ Uso de PowerPoint</td>
+          <td>Aplicó elementos vistos hoy: transiciones, animaciones, SmartArt y/o atajos de teclado</td>
+          <td><span class="pts-badge">10 pts</span></td>
+        </tr>
+        <tr style="background:#fef2f2;">
+          <td class="pts-total" colspan="2">TOTAL</td>
+          <td><span class="pts-badge" style="background:var(--ppt); font-size:14px; padding:4px 14px;">50 pts</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- REGLAS -->
+<div class="section" id="reglas">
+  <div class="section-tag">📌 Reglas de la actividad</div>
+  <h2>Normas del <span>trabajo en grupo</span></h2>
+  <p class="section-intro reveal">Para que la actividad sea justa y enriquecedora para todos, sigan estas normas.</p>
+
+  <div class="reglas-grid">
+    <div class="regla-card reveal">
+      <span class="regla-icon">👥</span>
+      <div>
+        <div class="regla-title">Grupos de 2 a 3 personas</div>
+        <div class="regla-desc">Los grupos se asignan al inicio. No se permiten grupos de 1 ni de más de 3 personas sin autorización del instructor.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal reveal-delay-1">
+      <span class="regla-icon">🖥️</span>
+      <div>
+        <div class="regla-title">Un computador por grupo</div>
+        <div class="regla-desc">Toda la presentación se crea en un solo equipo. Pueden usar coedición en línea si tienen acceso a Microsoft 365 con sus cuentas.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal reveal-delay-2">
+      <span class="regla-icon">🎨</span>
+      <div>
+        <div class="regla-title">Solo herramientas de PowerPoint</div>
+        <div class="regla-desc">La presentación debe crearse en PowerPoint 365. No se acepta Canva, Google Slides ni otras herramientas externas.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal">
+      <span class="regla-icon">⏱️</span>
+      <div>
+        <div class="regla-title">60 minutos estrictos</div>
+        <div class="regla-desc">Al sonar el cronómetro, la presentación se da por terminada. Lo que no esté listo en ese momento no se puede modificar antes de exponer.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal reveal-delay-1">
+      <span class="regla-icon">🎤</span>
+      <div>
+        <div class="regla-title">Todos exponen</div>
+        <div class="regla-desc">Cada integrante del grupo debe hablar en la exposición. El instructor verifica que todos participen. Grupos donde alguien no habla pierden puntos de exposición.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal reveal-delay-2">
+      <span class="regla-icon">🏥</span>
+      <div>
+        <div class="regla-title">Tema clínico real</div>
+        <div class="regla-desc">La información debe ser clínicamente correcta. Se valora que usen términos técnicos propios de su área de formación.</div>
+      </div>
+    </div>
+    <div class="regla-card reveal">
+      <span class="regla-icon">📁</span>
+      <div>
+        <div class="regla-title">Entregar el archivo</div>
+        <div class="regla-desc">Al finalizar, cada grupo entrega el archivo .pptx al instructor (USB, correo o plataforma institucional según indique el instructor).</div>
+      </div>
+    </div>
+    <div class="regla-card reveal reveal-delay-1">
+      <span class="regla-icon">🤝</span>
+      <div>
+        <div class="regla-title">Respeto durante exposiciones</div>
+        <div class="regla-desc">Cuando un grupo expone, el resto escucha en silencio. Al final se da espacio para una pregunta o comentario de los compañeros.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box reveal" style="margin-top:28px;">
+    <span style="font-size:28px; flex-shrink:0;">🌟</span>
+    <div>
+      <h4>Consejo del instructor</h4>
+      <p>No busquen hacer la presentación perfecta — busquen hacer la presentación <strong>más clara</strong>. Una diapositiva con una imagen y tres palabras bien elegidas comunica más que una llena de texto. Menos es más en PowerPoint. Y recuerden: <strong>ustedes serán auxiliares de salud</strong>, y estas habilidades de presentación las usarán en su vida profesional real.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Actividad Final · <span>PowerPoint 365</span> · Instituto Técnico María Auxiliadora · Garzón, Huila</p>
+  <p>Centro Agroempresarial y Desarrollo Pecuario del Huila · <span>SENA</span></p>
+  <p>Instructor: <span>Julián Andrés Trujillo Morales</span> · Ficha <span>3424663</span></p>
+</footer>
+
+<script>
+  // REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold:0.05 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  // CRONÓMETRO
+  let totalSeconds = 60 * 60; // 60 minutos por defecto
+  let currentSeconds = totalSeconds;
+  let interval = null;
+  let running = false;
+  let phaseLabel = 'FASE 1 · CREACIÓN DE LA PRESENTACIÓN';
+
+  function updateDisplay() {
+    const m = Math.floor(currentSeconds / 60);
+    const s = currentSeconds % 60;
+    const display = document.getElementById('cronoDisplay');
+    display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    const bar = document.getElementById('cronoBar');
+    const pct = (currentSeconds / totalSeconds) * 100;
+    bar.style.width = pct + '%';
+
+    display.classList.remove('warning','danger');
+    if(currentSeconds <= 60) {
+      display.classList.add('danger');
+      document.getElementById('cronoFase').textContent = '⚠️ ¡Menos de 1 minuto! Guarden su trabajo ya.';
+    } else if(currentSeconds <= 300) {
+      display.classList.add('warning');
+      document.getElementById('cronoFase').textContent = '⏳ Quedan menos de 5 minutos. Vayan terminando.';
+    } else {
+      document.getElementById('cronoFase').textContent = phaseLabel === 'FASE 1 · CREACIÓN DE LA PRESENTACIÓN'
+        ? '💻 Los grupos están trabajando en su presentación...'
+        : '🎤 El grupo está exponiendo su presentación...';
+    }
+
+    if(currentSeconds <= 0) {
+      clearInterval(interval);
+      running = false;
+      display.textContent = '00:00';
+      document.getElementById('cronoFase').textContent = '🔔 ¡Tiempo agotado!';
+      document.getElementById('btnStart').style.display = 'inline-flex';
+      document.getElementById('btnPause').style.display = 'none';
+    }
+  }
+
+  function startCrono() {
+    if(running) return;
+    running = true;
+    document.getElementById('btnStart').style.display = 'none';
+    document.getElementById('btnPause').style.display = 'inline-flex';
+    interval = setInterval(() => {
+      currentSeconds--;
+      updateDisplay();
+    }, 1000);
+  }
+
+  function pauseCrono() {
+    if(!running) return;
+    clearInterval(interval);
+    running = false;
+    document.getElementById('btnStart').style.display = 'inline-flex';
+    document.getElementById('btnStart').textContent = '▶ Continuar';
+    document.getElementById('btnPause').style.display = 'none';
+    document.getElementById('cronoFase').textContent = '⏸ Cronómetro pausado';
+  }
+
+  function resetCrono() {
+    clearInterval(interval);
+    running = false;
+    currentSeconds = totalSeconds;
+    document.getElementById('btnStart').style.display = 'inline-flex';
+    document.getElementById('btnStart').textContent = '▶ Iniciar';
+    document.getElementById('btnPause').style.display = 'none';
+    document.getElementById('cronoFase').textContent = 'Presiona ▶ Iniciar para comenzar el cronómetro';
+    document.getElementById('cronoLabel').textContent = phaseLabel;
+    updateDisplay();
+  }
+
+  function setExpose() {
+    clearInterval(interval);
+    running = false;
+    phaseLabel = 'FASE 2 · EXPOSICIÓN GRUPAL';
+    totalSeconds = 15 * 60; // 15 minutos
+    currentSeconds = totalSeconds;
+    document.getElementById('cronoLabel').textContent = phaseLabel;
+    document.getElementById('btnStart').style.display = 'inline-flex';
+    document.getElementById('btnStart').textContent = '▶ Iniciar exposición';
+    document.getElementById('btnPause').style.display = 'none';
+    document.getElementById('cronoFase').textContent = 'Modo exposición: 15 min por grupo. Presiona ▶ para cada grupo.';
+    document.getElementById('cronoDisplay').classList.remove('warning','danger');
+    updateDisplay();
+  }
+
+  updateDisplay();
+</script>
+</body>
+</html>
